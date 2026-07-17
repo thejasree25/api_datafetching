@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Commerce Products</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#f4f4f4;
+}
+
+header{
+height:70px;
+background:#222;
+display:flex;
+justify-content:center;
+align-items:center;
+gap:50px;
+}
+
+header a{
+text-decoration:none;
+color:white;
+font-size:18px;
+font-weight:bold;
+}
+
+header a:hover{
+color:orange;
+}
+
+#container{
+width:95%;
+margin:30px auto;
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:25px;
+}
+
+.cards{
+width:250px;
+background:white;
+border-radius:12px;
+overflow:hidden;
+box-shadow:0 5px 15px rgba(0,0,0,.2);
+transition:.3s;
+}
+
+.cards:hover{
+transform:translateY(-8px);
+}
+
+.img-container{
+height:230px;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#fafafa;
+}
+
+.img-container img{
+width:180px;
+height:180px;
+object-fit:contain;
+}
+
+.info-container{
+padding:15px;
+}
+
+.title{
+font-size:18px;
+font-weight:bold;
+margin-bottom:10px;
+height:50px;
+}
+
+.price{
+color:green;
+font-size:22px;
+font-weight:bold;
+margin-bottom:10px;
+}
+
+.rating{
+color:orange;
+margin-bottom:10px;
+}
+
+.shipping{
+color:#444;
+font-size:14px;
+margin-bottom:15px;
+}
+
+button{
+width:100%;
+padding:10px;
+background:#222;
+color:white;
+border:none;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:orange;
+color:black;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<a href="#">Home</a>
+<a href="#">Category</a>
+<a href="#">Login</a>
+<a href="#">Cart</a>
+
+</header>
+
+<main id="container"></main>
+
+<script>
+
+let container=document.getElementById("container");
+
+let fetchedData=fetch("https://dummyjson.com/products");
+
+fetchedData.then((response)=>{
+
+let productData=response.json();
+
+productData.then((data)=>{
+
+data.products.forEach((product)=>{
+
+let card=document.createElement("div");
+
+card.className="cards";
+
+card.innerHTML=`
+
+<section class="img-container">
+
+<img src="${product.thumbnail}" alt="">
+
+</section>
+
+<section class="info-container">
+
+<p class="title">${product.title}</p>
+
+<p class="price">$ ${product.price}</p>
+
+<p class="rating">⭐ ${product.rating}</p>
+
+<p class="shipping">${product.shippingInformation}</p>
+
+<button>Add to Cart</button>
+
+</section>
+
+`;
+
+container.append(card);
+
+});
+
+console.log(data);
+
+})
+
+.catch((err)=>{
+
+console.log("Data is not found");
+
+});
+
+})
+
+.catch((err)=>{
+
+console.log(err);
+
+});
+
+</script>
+
+</body>
+</html>
